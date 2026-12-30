@@ -53,9 +53,26 @@ nav button,nav label{border-color:var(--edge);background:#fffdf9d9;box-shadow:0 
 #arts button{box-shadow:0 0 0 1px var(--edge),0 4px 12px #b98d8a2e}
 #arts button[aria-pressed=true]{background:var(--soft);outline-color:var(--ink)}
 #brand{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;font:1.5rem Parisienne,cursive;pointer-events:none}
+body.intro main,body.intro #arts{visibility:hidden}
+#start{position:fixed;inset:0;z-index:8;display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;text-align:center}
+body.intro #start{display:flex}
+#start p{margin:0}
+#start .name{font:4rem/1.2 Parisienne,cursive}
+#start .note{max-width:300px;padding:18px 22px;border-radius:18px;background:#fffdf9d9;outline:1.5px dashed var(--edge);outline-offset:-7px;box-shadow:0 8px 24px #b98d8a24;line-height:1.9;font-size:.95rem;display:grid;gap:8px;text-wrap:pretty}
+#go{font:1.6rem Parisienne,cursive;padding:8px 56px;background:var(--soft);border-color:var(--edge);box-shadow:0 8px 20px #b98d8a3d}
+#start .by{font-size:.8rem;opacity:.85}
 </style>
 </head>
-<body>
+<body class="intro">
+<section id="start">
+  <p class="name">cherish</p>
+  <div class="note">
+    <p>上傳卡片正面和背面，就能抽卡</p>
+    <p>若要新增多張卡片，只要重複新增卡片正反面，就會自動合成一張卡</p>
+  </div>
+  <button id="go">Start</button>
+  <p class="by">製作者: ____flanc</p>
+</section>
 <main>
 <div id="brand">cherish</div>
 <div id="themes" role="group" aria-label="介面配色"></div>
@@ -227,6 +244,8 @@ icons.forEach((icon,n)=>{
 });
 let savedArt=0;try{savedArt=+localStorage.getItem('art')||0}catch{}
 pickArt(arts[savedArt]?savedArt:0);
+
+$('go').onclick=()=>document.body.classList.remove('intro');
 
 // 裁切
 const cc=$('cc'), cg=cc.getContext('2d');
