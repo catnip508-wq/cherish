@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>행복</title>
-<meta name="claude:search" content="韓系文藝風抽卡模板。匯入正面與背面兩張圖合成一張卡，抽卡後翻轉展示兩面，停在正面。淡色莫蘭迪配色，卡背圖案可選櫻桃、幸運草、星星、愛心、草莓。">
-<link href="https://fonts.googleapis.com/css2?family=Klee+One&family=LXGW+WenKai+TC&family=Parisienne&family=Noto+Serif+TC&display=swap" rel="stylesheet">
+<title>cherish</title>
+<meta name="claude:search" content="韓系文藝風抽卡模板。匯入正面與背面兩張圖合成一張卡，抽卡後翻轉展示兩面，停在正面。淡色莫蘭迪配色，線條櫻桃卡背。">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One&family=LXGW+WenKai+TC&family=Parisienne&family=Huninn&family=Iansui&family=Noto+Sans+TC&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--ink:#6f625e;--line:#a9807d;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
 *{box-sizing:inherit}
 html,body{margin:0;height:100%}
-body{color:var(--ink);font-family:"Klee One","LXGW WenKai TC","Noto Serif TC",serif;overflow:hidden;background:var(--grain),radial-gradient(ellipse at 10% 15%,#e6cfcb 0,transparent 55%),radial-gradient(ellipse at 90% 80%,#c7d0c2 0,transparent 58%),radial-gradient(ellipse at 75% 10%,#efe2c6 0,transparent 45%),#f6f1e8}
+body{color:var(--ink);font-family:"Gowun Batang","Noto Serif TC",serif;overflow:hidden;background:var(--grain),radial-gradient(ellipse at 10% 15%,#e6cfcb 0,transparent 55%),radial-gradient(ellipse at 90% 80%,#c7d0c2 0,transparent 58%),radial-gradient(ellipse at 75% 10%,#efe2c6 0,transparent 45%),#f6f1e8}
 main{height:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 16px}
 h1{margin:0;font-weight:400;font-size:1.5rem;letter-spacing:.5em;text-indent:.5em}
 #stage{flex:1;width:100%;display:grid;place-items:center;perspective:1200px}
@@ -31,8 +31,6 @@ button:disabled{opacity:.45;cursor:default}
 input[type=file]{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
 #draw{position:relative;z-index:2;touch-action:manipulation}
 nav img{height:28px;margin-left:8px;vertical-align:middle}
-nav button,nav label{padding:8px 16px}
-#info:empty{display:none}
 #info{margin:0;min-height:1.5em;font-size:.85rem}
 main{padding:12px}
 #stage{min-height:0;display:flex;justify-content:center;align-items:center}
@@ -44,48 +42,68 @@ main{padding:12px}
 #themes{align-self:flex-start;display:flex;gap:10px}
 #themes button{width:28px;height:28px;padding:0;border:2px solid #fff;box-shadow:0 2px 8px #0002}
 #themes button[aria-pressed=true]{outline:2px solid #6f625e;outline-offset:2px}
-#arts{position:fixed;left:8px;top:50%;transform:translateY(-65%);z-index:3;display:flex;flex-direction:column;gap:10px}
-#arts button{width:40px;height:40px;padding:4px;display:grid;place-items:center;background:#fffdf9e6;border:1px solid #fff;box-shadow:0 0 0 1px #e3cfc8,0 4px 12px #b98d8a2e}
-#arts svg{width:100%;height:100%;display:block}
-#arts button[aria-pressed=true]{background:#fbe9e8;outline:1.5px dashed #bd8a8f;outline-offset:3px}
-#stage{padding:0 40px}
-nav button,nav label{border-color:var(--edge);background:#fffdf9d9;box-shadow:0 4px 12px #b98d8a24}
-#arts button{box-shadow:0 0 0 1px var(--edge),0 4px 12px #b98d8a2e}
-#arts button[aria-pressed=true]{background:var(--soft);outline-color:var(--ink)}
-#brand{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;font:1.5rem Parisienne,cursive;pointer-events:none}
-body.intro main,body.intro #arts{visibility:hidden}
+body{font-family:var(--font,"Klee One"),"LXGW WenKai TC",sans-serif}
+main{gap:8px;padding:12px}
+.bar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-items:center;font-size:.8rem}
+#themes{align-self:center}
+.top{align-self:stretch;display:flex;justify-content:space-between;align-items:center}
+#brand{font:1.5rem Parisienne,cursive}
+select,#name{font:inherit;font-size:16px;color:var(--ink);background:#fffdf9d9;border:1px solid var(--edge);border-radius:99px;padding:5px 12px}
+.bar label{padding:3px 10px}
+.bar input[type=color]{width:24px;height:24px;border:0;padding:0;background:none;vertical-align:middle}
+nav button,nav label{padding:8px 16px;border-color:var(--edge);background:#fffdf9d9;box-shadow:0 4px 12px #b98d8a24}
+.bar label{border-color:var(--edge)}
+body.intro main{visibility:hidden}
 #start{position:fixed;inset:0;z-index:8;display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;text-align:center}
 body.intro #start{display:flex}
 #start p{margin:0}
 #start .name{font:4rem/1.2 Parisienne,cursive}
-#start .note{max-width:300px;padding:18px 22px;border-radius:18px;background:#fffdf9d9;outline:1.5px dashed var(--edge);outline-offset:-7px;box-shadow:0 8px 24px #b98d8a24;line-height:1.9;font-size:.95rem;display:grid;gap:8px;text-wrap:pretty}
+#start .note{max-width:320px;padding:22px;border-radius:18px;background:#fffdf9d9;outline:1.5px dashed var(--edge);outline-offset:-7px;box-shadow:0 8px 24px #b98d8a24;line-height:1.9;font-size:.95rem;display:grid;gap:8px;text-wrap:pretty}
 #go{font:1.6rem Parisienne,cursive;padding:8px 56px;background:var(--soft);border-color:var(--edge);box-shadow:0 8px 20px #b98d8a3d}
 #start .by{font-size:.8rem;opacity:.85}
+.row{display:flex;gap:8px;width:min(100%,360px)}
+#name{flex:1;min-width:0;text-align:center}
+#deco{white-space:nowrap;padding:5px 14px}
+nav{width:min(100%,380px);display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+nav>*{grid-column:span 2;display:flex;justify-content:center;align-items:center;white-space:nowrap}
+nav button,nav label{padding:8px 6px}
+nav #draw{grid-column:1/-1;font-size:1.15rem;letter-spacing:.5em;text-indent:.5em}
+nav #clear,nav #save{grid-column:span 3;font-size:.8rem;padding:5px}
+nav #clear:has(+#save[hidden]){grid-column:2/6}
+#draw::before,#draw::after{content:"✦";font-size:.8em;margin:0 6px}
+#panel{position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);max-width:420px;margin:auto;z-index:6;display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 12px;border-radius:26px;background:#fffdf9f2;outline:1.5px dashed var(--edge);outline-offset:-7px;box-shadow:0 -8px 30px #b98d8a3d}
+#panel[hidden]{display:none}
+#done{padding:5px 36px;background:var(--soft);border-color:var(--edge)}
+#themes button{width:30px;height:30px}
+#brand::before,#brand::after{content:"✧";font-size:.7em;margin:0 4px;opacity:.6}
+#stage>canvas{border:5px solid #fffdf9;outline:1px solid var(--edge);border-radius:22px}
 </style>
 </head>
 <body class="intro">
 <section id="start">
-  <p class="name">cherish</p>
-  <div class="note">
-    <p>上傳卡片正面和背面，就能抽卡</p>
-    <p>若要新增多張卡片，只要重複新增卡片正反面，就會自動合成一張卡</p>
-  </div>
-  <button id="go">Start</button>
-  <p class="by">製作者: ____flanc</p>
+<p class="name">cherish</p>
+<div class="note"><p>上傳卡片正面和背面，按下「新增卡片」就能抽卡（背面可以省略）</p><p>想收集更多張卡片？只要重複上傳圖片、按下「新增卡片」就可以了</p></div>
+<button id="go">Start</button>
+<p class="by">製作者: Claude.ai &amp; 周小周</p>
 </section>
 <main>
-<div id="brand">cherish</div>
-<div id="themes" role="group" aria-label="介面配色"></div>
-<div id="arts" role="group" aria-label="卡背圖案"></div>
+<div class="top"><div class="bar"><div id="themes" role="group" aria-label="預設配色"></div></div><div id="brand">cherish</div></div>
 <div id="stage"><canvas id="cv" width="720" height="1200" aria-label="抽卡畫面"></canvas></div>
-<p id="info" aria-live="polite">選好正面和背面，就會合成一張卡</p>
+<p id="info" aria-live="polite">選好正面後，按「新增卡片」</p>
+<div class="row"><input id="name" maxlength="16" placeholder="卡片名稱（可不填）" aria-label="卡片名稱"><button id="deco" aria-expanded="false">✿ 裝扮</button></div>
 <nav>
   <label>卡片正面<input id="ff" type="file" accept="image/*"><img id="pf" alt="" hidden></label>
-  <label>卡片背面<input id="fb" type="file" accept="image/*"><img id="pb" alt="" hidden></label>
+  <label>背面（選填）<input id="fb" type="file" accept="image/*"><img id="pb" alt="" hidden></label>
+  <button id="add" disabled>新增卡片</button>
   <button id="draw" disabled>抽卡</button>
   <button id="clear">清空卡池</button>
   <button id="save" hidden>儲存影片</button>
 </nav>
+<div id="panel" hidden role="group" aria-label="裝扮">
+<div class="bar"><label>卡片<input type="color" id="c1"></label><label>圖案<input type="color" id="c2"></label><label>背景<input type="color" id="c3"></label></div>
+<div class="bar"><select id="art" aria-label="卡背圖案"></select><select id="layout" aria-label="圖案排版"><option value="0">單一置中</option><option value="1">小圖滿版</option></select><select id="font" aria-label="字體"><option value="Klee One">字體：原本</option><option value="Huninn">字體：粉圓體</option><option value="Noto Sans TC">字體：黑體</option><option value="Iansui">字體：芫荽手寫</option></select></div>
+<button id="done">完成</button>
+</div>
 </main>
 <div id="crop" hidden role="dialog" aria-label="裁切圖片">
   <p>拖曳移動，用滑桿縮放</p>
@@ -96,55 +114,68 @@ body.intro #start{display:flex}
 <script>
 const $=id=>document.getElementById(id), cv=$('cv'), g=cv.getContext('2d');
 let cards=[], busy=false, front=null, back=null, video=null, downloads=null;
+const canSave=()=>!!downloads||!window.claude?.use;
 const info=t=>$('info').textContent=t;
 window.claude?.use?.('downloads').then(d=>{downloads=d;$('save').hidden=!(d&&video)});
-const canSave=()=>!!downloads||!window.claude?.use;
 
-// 五組配色：三個色、線條用第幾色、卡背用第幾色
-const themes=[['#E9A58D','#A6C2A2','#ECDED0',0,2],['#CE5B41','#FFB45A','#F98569',0,1],['#057FB3','#FDADBB','#E35440',0,1],['#97B380','#EFD3AB','#C9A3D4',2,1],['#FFCCCC','#238E28','#67C1AC',1,0]];
 const mix=(a,b,w)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-w)+parseInt(b.slice(i,i+2),16)*w).toString(16).padStart(2,'0')).join('');
-const bg=document.createElement('canvas');bg.width=720;bg.height=1200;
-let T={},tint=[];
-function theme(n){
-  const [x,y,z,li,bi]=themes[n],c=[x,y,z],pale=c.map(v=>mix(v,'#fffdf8',.48)),base=mix(c[bi],'#fffdf8',.86);
-  T={ink:mix(c[li],'#4a3c3a',.25),back:mix(c[bi],'#fffdf8',.55),line:mix(c[li],'#e9d3a0',.45)};
-  tint=['#fffdf6','#f0dfae',...c.map(v=>mix(v,'#ffffff',.55))];
-  const b=bg.getContext('2d');b.fillStyle=base;b.fillRect(0,0,720,1200);
-  [[60,180],[680,950],[600,80]].forEach(([px,py],i)=>{const r=b.createRadialGradient(px,py,0,px,py,620);r.addColorStop(0,pale[i]);r.addColorStop(1,pale[i]+'00');b.fillStyle=r;b.fillRect(0,0,720,1200)});
-  for(let i=0;i<26000;i++){b.fillStyle=i%2?'#6f5a4a14':'#ffffff55';b.fillRect(Math.random()*720,Math.random()*1200,2,2)}
-  document.body.style.background=`radial-gradient(ellipse at 10% 15%,${pale[0]},transparent 55%),radial-gradient(ellipse at 90% 80%,${pale[1]},transparent 58%),${base}`;
-  $('draw').style.background=$('draw').style.borderColor=mix(c[li],'#ffffff',.6);
-  [...$('themes').children].forEach((d,i)=>d.setAttribute('aria-pressed',i===n));
-  const root=document.documentElement.style;
-  root.setProperty('--ink',mix(c[li],'#4f4040',.72));
-  root.setProperty('--edge',mix(c[li],'#ffffff',.55));
-  root.setProperty('--soft',mix(c[bi],'#ffffff',.78));
-  try{localStorage.setItem('theme',n)}catch{}
+// 卡背圖案（畫在 100×110 的格子裡）
+const P=d=>new Path2D(d), ring=(x,y,r)=>`M${x+r} ${y}a${r} ${r} 0 1 1 ${-2*r} 0a${r} ${r} 0 1 1 ${2*r} 0Z`;
+// 雛菊：一圈細長花瓣、圓花心、花莖與葉子
+function sakura(){
+  const petal=P('M-2.5-12C-9-22-8-38 0-39C8-38 9-22 2.5-12'),p=P(ring(50,44,12)+'M50 83C46 91 47 99 53 108M48 96C39 85 27 86 21 93C29 103 41 103 48 96Q39 93 30 94');
+  for(let i=0;i<12;i++)p.addPath(petal,new DOMMatrix().translate(50,44).rotate(i*30));
+  return p;
 }
-themes.forEach(([x,y,z],n)=>{
-  const d=document.createElement('button');d.setAttribute('aria-label','配色 '+(n+1));
-  d.style.background=`conic-gradient(${x} 0 33%,${y} 0 66%,${z} 0)`;
-  d.onclick=()=>{if(busy)return;theme(n);video=null;$('save').hidden=true};$('themes').append(d);
-});
-let saved=0;try{saved=+localStorage.getItem('theme')||0}catch{}
-theme(themes[saved]?saved:0);
-
-const cherry=new Path2D('M32 66C26 60 13 64 14 79C15 92 26 99 33 95C40 99 50 91 50 79C50 66 39 61 32 66ZM70 58C65 53 53 56 53 69C53 81 63 89 70 85C77 89 87 81 87 70C87 57 76 53 70 58ZM32 66C34 45 45 27 62 14M70 58C68 42 65 28 62 14l4-5M61 16C51 4 32 6 24 18C36 29 53 28 61 16ZM60 16C49 16 39 17 31 18M20 77c0-5 3-8 7-9M58 68c0-4 3-7 6-8');
-
-// 卡背圖案：預設櫻桃
-const arts=[['櫻桃',cherry],
-['幸運草',new Path2D('M50 48C36 38 28 28 34 19C39 12 48 15 50 22C52 15 61 12 66 19C72 28 64 38 50 48ZM50 48C60 34 70 26 79 32C86 37 83 46 76 48C83 50 86 59 79 64C70 70 60 62 50 48ZM50 48C64 58 72 68 66 77C61 84 52 81 50 74C48 81 39 84 34 77C28 68 36 58 50 48ZM50 48C40 62 30 70 21 64C14 59 17 50 24 48C17 46 14 37 21 32C30 26 40 34 50 48ZM50 74C50 88 55 96 64 100')],
-['星星',new Path2D('M44 22Q49 52 76 59Q49 66 44 98Q39 66 12 59Q39 52 44 22ZM75 8Q77 23 90 26Q77 29 75 44Q73 29 60 26Q73 23 75 8ZM82 72Q83 79 90 81Q83 83 82 90Q81 83 74 81Q81 79 82 72Z')],
-['愛心',new Path2D('M50 88C28 72 12 58 12 40C12 27 22 19 32 19C40 19 47 24 50 32C53 24 60 19 68 19C78 19 88 27 88 40C88 58 72 72 50 88Z')],
-['草莓',new Path2D('M50 96C34 90 16 66 18 48C20 34 36 30 50 36C64 30 80 34 82 48C84 66 66 90 50 96ZM50 36C42 34 34 28 30 22C40 22 45 24 47 27C47 21 49 18 50 15C51 18 53 21 53 27C55 24 60 22 70 22C66 28 58 34 50 36ZM50 15V8M34 50v4M50 53v4M66 50v4M40 67v4M60 67v4M50 80v4')]];
-let art=cherry;
+// 左右翻轉圖案
+const flipX=d=>{const p=new Path2D();p.addPath(P(d),new DOMMatrix([-1,0,0,1,100,0]));return p};
+const arts=[
+['櫻桃',P('M32 66C26 60 13 64 14 79C15 92 26 99 33 95C40 99 50 91 50 79C50 66 39 61 32 66ZM70 58C65 53 53 56 53 69C53 81 63 89 70 85C77 89 87 81 87 70C87 57 76 53 70 58ZM32 66C34 45 45 27 62 14M70 58C68 42 65 28 62 14l4-5M61 16C51 4 32 6 24 18C36 29 53 28 61 16ZM60 16C49 16 39 17 31 18M20 77c0-5 3-8 7-9M58 68c0-4 3-7 6-8')],
+['幸運草',P('M50 48C36 38 28 28 34 19C39 12 48 15 50 22C52 15 61 12 66 19C72 28 64 38 50 48ZM50 48C60 34 70 26 79 32C86 37 83 46 76 48C83 50 86 59 79 64C70 70 60 62 50 48ZM50 48C64 58 72 68 66 77C61 84 52 81 50 74C48 81 39 84 34 77C28 68 36 58 50 48ZM50 48C40 62 30 70 21 64C14 59 17 50 24 48C17 46 14 37 21 32C30 26 40 34 50 48ZM50 74C50 88 55 96 64 100')],
+['星星',P('M'+[...Array(10)].map((_,i)=>{const a=i*Math.PI/5-Math.PI/2,r=i%2?19:45;return (50+r*Math.cos(a)).toFixed(1)+' '+(58+r*Math.sin(a)).toFixed(1)}).join('L')+'Z')],
+['愛心',P('M50 88C28 72 12 58 12 40C12 27 22 19 32 19C40 19 47 24 50 32C53 24 60 19 68 19C78 19 88 27 88 40C88 58 72 72 50 88Z')],
+['草莓',P('M50 96C34 90 16 66 18 48C20 34 36 30 50 36C64 30 80 34 82 48C84 66 66 90 50 96ZM50 36C42 34 34 28 30 22C40 22 45 24 47 27C47 21 49 18 50 15C51 18 53 21 53 27C55 24 60 22 70 22C66 28 58 34 50 36ZM50 15V8M34 50v4M50 53v4M66 50v4M40 67v4M60 67v4M50 80v4')],
+['貓咪',P('M16 58L18 16L38 32Q50 28 62 32L82 16L84 58C86 102 14 102 16 58ZM35 58v5M65 58v5M46 71L50 74L54 71M50 74Q46 81 41 77M50 74Q54 81 59 77M8 66L27 69M9 79L27 76M92 66L73 69M91 79L73 76')],
+['小狗',P('M28 30C40 18 60 18 72 30C84 48 82 92 50 94C18 92 16 48 28 30ZM28 30C8 22 2 58 14 70C24 72 28 52 28 30M72 30C92 22 98 58 86 70C76 72 72 52 72 30M38 52v5M62 52v5'+ring(50,68,5)+'M50 73Q46 83 40 77M50 73Q54 83 60 77')],
+['蝴蝶',P('M47 44C38 22 14 8 7 18C2 28 12 52 24 58C32 61 42 59 47 56M53 44C62 22 86 8 93 18C98 28 88 52 76 58C68 61 58 59 53 56M47 60C32 58 17 66 19 80C22 96 42 92 47 70M53 60C68 58 83 66 81 80C78 96 58 92 53 70M50 38C45 42 46 78 50 84C54 78 55 42 50 38ZM48 39Q45 23 34 18M52 39Q55 23 66 18M40 48Q28 30 16 23M60 48Q72 30 84 23'+ring(30,77,4)+ring(70,77,4))],
+['音符',P(ring(28,84,12)+ring(72,74,12)+'M40 84V26L84 16V74M40 38L84 28')],
+['蝴蝶結',P('M44 50C20 20 4 28 10 52C14 74 32 66 44 58M56 50C80 20 96 28 90 52C86 74 68 66 56 58M44 46Q50 42 56 46V62Q50 66 44 62ZM45 64Q40 84 24 96L36 92L40 102Q50 82 50 66M55 64Q60 84 76 96L64 92L60 102Q50 82 50 66')],
+['花',sakura()],
+['海浪',flipX('M96 70C83 62 76 30 52 23C35 18 17 27 12 47Q18 40 25 43Q25 51 33 50Q33 42 41 43C55 46 52 66 68 76Q80 83 96 80M45 29C64 34 67 60 87 72M38 34Q52 36 58 50M3 73C20 58 34 60 48 72S76 93 97 90M8 89C22 77 35 79 48 89S70 101 84 99'+ring(7,31,3)+ring(14,18,2))]];
+let art=0,layout=0;
+function motif(c,x,y,k,color,width=1.4,fill){
+  c.save();c.translate(x,y);c.scale(k,k);c.translate(-50,-55);
+  if(fill){c.fillStyle=fill;c.fill(arts[art][1])}
+  c.strokeStyle=color;c.lineWidth=width/k;c.lineCap=c.lineJoin='round';c.stroke(arts[art][1]);c.restore();
+}
+const bg=document.createElement('canvas');bg.width=720;bg.height=1200;
+let T={},tint=[],pre=0;
+const presets=[['#E9A58D','#A6C2A2','#ECDED0',0,2],['#CE5B41','#FFB45A','#F98569',0,1],['#057FB3','#FDADBB','#E35440',0,1],['#97B380','#EFD3AB','#C9A3D4',2,1],['#FFCCCC','#238E28','#67C1AC',1,0]];
+const derive=([x,y,z,li,bi])=>{const c=[x,y,z];return[mix(c[bi],'#fffdf8',.55),mix(c[li],'#4a3c3a',.25),mix(c[bi],'#fffdf8',.86)]};
+function paint(save=true){
+  const [face,ink,back]=['c1','c2','c3'].map(i=>$(i).value);
+  const pale=presets[pre]?presets[pre].slice(0,3).map(v=>mix(v,'#fffdf8',.48)):[mix(back,face,.6),mix(back,'#c7d0c2',.5),mix(back,'#ffffff',.35)];
+  T={back:face,ink,line:mix(ink,'#e9d3a0',.55)};
+  tint=['#fffdf6','#f0dfae',mix(face,'#ffffff',.3),mix(ink,'#ffffff',.6),pale[1]];
+  const b=bg.getContext('2d');b.fillStyle=back;b.fillRect(0,0,720,1200);
+  [[60,180],[680,950],[600,80]].forEach(([x,y],i)=>{const r=b.createRadialGradient(x,y,0,x,y,620);r.addColorStop(0,pale[i]);r.addColorStop(1,pale[i]+'00');b.fillStyle=r;b.fillRect(0,0,720,1200)});
+  for(let i=0;i<26000;i++){b.fillStyle=i%2?'#6f5a4a14':'#ffffff55';b.fillRect(Math.random()*720,Math.random()*1200,2,2)}
+  document.body.style.background=`radial-gradient(ellipse at 10% 15%,${pale[0]},transparent 55%),radial-gradient(ellipse at 90% 80%,${pale[1]},transparent 58%),${back}`;
+  const root=document.documentElement.style;
+  root.setProperty('--ink',mix(ink,'#4f4040',.6));root.setProperty('--edge',mix(ink,'#ffffff',.7));root.setProperty('--soft',mix(face,'#ffffff',.5));
+  $('draw').style.background=$('draw').style.borderColor=mix(ink,'#ffffff',.68);
+  [...$('themes').children].forEach((d,i)=>d.setAttribute('aria-pressed',i===pre));
+  if(save)try{localStorage.setItem('cherish2',JSON.stringify([face,ink,back,art,layout,pre]))}catch{}
+}
 function card(img,x,y,scale=1,sx=1,rot=0){
   g.save();g.translate(x,y);g.rotate(rot);g.scale(scale*Math.max(sx,.01),scale);
   g.shadowColor='#6f5a4a55';g.shadowBlur=36;g.shadowOffsetY=16;
-  g.fillStyle='#fbf8f2';g.beginPath();g.rect(-200,-300,400,600);g.fill();g.shadowColor='transparent';
+  g.fillStyle='#fffaf5';g.beginPath();g.roundRect?g.roundRect(-200,-300,400,600,14):g.rect(-200,-300,400,600);g.fill();g.shadowColor='transparent';
   if(img)g.drawImage(img,6,0,588,900,-188,-288,376,576);
-  else{g.fillStyle=T.back;g.fillRect(-188,-288,376,576);g.strokeStyle=T.ink+'66';g.strokeRect(-172,-272,344,544);
-    g.translate(-100,-110);g.scale(2,2);g.strokeStyle=T.ink;g.lineWidth=1.3;g.lineCap=g.lineJoin='round';g.stroke(art)}
+  else{g.fillStyle=T.back;g.fillRect(-188,-288,376,576);
+    if(layout)for(let r=0;r<6;r++)for(let k=0;k<4;k++)motif(g,-126+k*84+(r%2?10:-10),-210+r*84,.48,T.ink,1.3);
+    else motif(g,0,0,2,T.ink,2.5);
+    g.strokeStyle=T.ink+'66';g.lineWidth=1;g.strokeRect(-172,-272,344,544)}
   g.restore();
 }
 function star(x,y,r,color,alpha){
@@ -164,12 +195,11 @@ function circle(angle,alpha){
 function scene(veil=0,spin){
   const now=performance.now()/1000;
   g.drawImage(bg,0,0);
-  g.fillStyle=`rgba(188,120,142,${veil})`;g.fillRect(0,0,720,1200);
+  g.fillStyle=`rgba(112,96,124,${veil})`;g.fillRect(0,0,720,1200);
   circle(spin??now*.12,.45+veil);
   for(let i=0;i<16;i++){
-    g.save();g.translate((i*197+Math.sin(now*.7+i)*40+720)%720,(i*311+now*(22+i%5*7))%1240-20);
-    g.rotate(now*.4+i);g.scale(1,.55+.4*Math.abs(Math.sin(now+i)));g.globalAlpha=.6;g.fillStyle=i%3?'#f4c3cb':'#fde4e6';
-    g.beginPath();g.moveTo(0,13);g.bezierCurveTo(-15,3,-11,-13,-3,-11);g.lineTo(0,-7);g.lineTo(3,-11);g.bezierCurveTo(11,-13,15,3,0,13);g.fill();g.restore();
+    g.save();g.translate((i*197+Math.sin(now*.7+i)*40+720)%720,(i*311+now*(22+i%5*7))%1260-30);
+    g.rotate(Math.sin(now*.6+i)*.6);g.globalAlpha=.4;motif(g,0,0,.26+(i%3)*.05,T.ink,1,mix(T.back,'#ffffff',.35));g.restore();
   }
   for(let i=0;i<70;i++){const w=Math.pow(Math.max(0,Math.sin(now*1.8+i*2.3)),3);
     star((i*263)%720,(i*431)%1200,4+(i%5)*3*w,tint[i%5],.25+.75*w)}
@@ -212,40 +242,19 @@ function render(t,c){
   }
   burst(t-3.05,90);burst(t-8.7,50);
   for(let i=0;i<14;i++){const a=i*2.4,w=Math.max(0,Math.sin(t*4+i*1.7));star(360+Math.cos(a)*322,600+Math.sin(a)*470,24*w,tint[i%3],w)}
+  if(c.name&&t>3.9){
+    g.save();g.globalAlpha=ease((t-3.9)/.6);g.textAlign='center';g.textBaseline='middle';g.font=`54px "${$('font').value}","LXGW WenKai TC",sans-serif`;
+    g.lineWidth=10;g.lineJoin='round';g.strokeStyle='#fffaf5';g.strokeText(c.name,360,106,560);g.fillStyle=T.ink;g.fillText(c.name,360,106,560);g.restore();
+  }
   const flash=1-Math.abs(t-3.05)/.35;
   if(flash>0){g.fillStyle=`rgba(255,250,238,${flash})`;g.fillRect(0,0,720,1200)}
 }
 let shown=null;
 const idle=()=>{shown=null};
-(function loop(){
+requestAnimationFrame(function loop(){
   if(!busy){if(shown)render(10.5,shown);else{scene();deck()}}
   requestAnimationFrame(loop);
-})();
-
-function pickArt(n){
-  art=arts[n][1];idle();
-  [...$('arts').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
-  try{localStorage.setItem('art',n)}catch{}
-}
-const icons=[
-// 櫻桃
-'<path fill="none" stroke="#9a7a66" d="M11 22Q13 11 23 6Q22 15 22 20"/><path fill="#bfd0b4" stroke="#8fa587" d="M23 6Q15 1 9 7Q16 12 23 6Z"/><g fill="#eaa0a8" stroke="#bd7580"><circle cx="10.5" cy="24" r="5.8"/><circle cx="22" cy="22.5" r="5.8"/></g><path fill="none" stroke="#fff" d="M7.5 23q.5-2.5 3-3M19 21.5q.5-2.5 3-3"/>',
-// 幸運草
-'<g fill="#c3d5b8" stroke="#86a07f"><path id="lf" d="M16 15C11 12 8 9 10 6c2-3 5-2 6 0 1-2 4-3 6 0 2 3-1 6-6 9Z"/><use href="#lf" transform="rotate(90 16 15)"/><use href="#lf" transform="rotate(180 16 15)"/><use href="#lf" transform="rotate(270 16 15)"/></g><path fill="none" stroke="#86a07f" d="M16 23q0 5 5 7"/><circle cx="16" cy="15" r="1.3" fill="#fffaf0"/>',
-// 閃亮亮
-'<g fill="#f6dc9c" stroke="#c9a45f"><path d="M13 7Q15 17 23 19Q15 21 13 30Q11 21 3 19Q11 17 13 7Z"/><path d="M24 2Q25 8 30 9Q25 10 24 16Q23 10 18 9Q23 8 24 2Z"/><path d="M26 21Q26.5 24 29 25Q26.5 26 26 29Q25.5 26 23 25Q25.5 24 26 21Z"/></g>',
-// 愛心
-'<path fill="#f3bcc4" stroke="#c48590" d="M16 27C8 22 4 17 4 12c0-4 3-6 6-6s5 2 6 4c1-2 3-4 6-4s6 2 6 6c0 5-4 10-12 15Z"/><path fill="none" stroke="#fff" d="M8 13q0-3 3-3.5"/>',
-// 草莓
-'<path fill="#eb9a9b" stroke="#bd6f75" d="M16 30C10 28 5 20 6 15c1-5 6-5 10-3 4-2 9-2 10 3 1 5-4 13-10 15Z"/><path fill="#bfd0b4" stroke="#86a07f" d="M16 12q-5 0-7-4 4-1 6 1 0-3 1-5 1 2 1 5 2-2 6-1-2 4-7 4Z"/><path stroke="#fff3d6" d="M11 17v1M16 18v1M21 17v1M13 22v1M19 22v1M16 26v1"/>'];
-icons.forEach((icon,n)=>{
-  const b=document.createElement('button');b.innerHTML=`<svg viewBox="0 0 32 32" aria-hidden="true" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">${icon}</svg>`;b.setAttribute('aria-label',arts[n][0]);
-  b.onclick=()=>{if(!busy)pickArt(n)};$('arts').append(b);
 });
-let savedArt=0;try{savedArt=+localStorage.getItem('art')||0}catch{}
-pickArt(arts[savedArt]?savedArt:0);
-
-$('go').onclick=()=>document.body.classList.remove('intro');
 
 // 裁切
 const cc=$('cc'), cg=cc.getContext('2d');
@@ -258,8 +267,8 @@ function crop(img){
       cg.fillStyle='#fff';cg.fillRect(0,0,600,900);cg.drawImage(img,(600-w)/2+x,(900-h)/2+y,w,h);
     };
     $('zoom').oninput=draw;
-    cc.onpointerdown=e=>{last=e;cc.setPointerCapture(e.pointerId)};
-    cc.onpointermove=e=>{if(!last)return;const k=600/cc.clientWidth;x+=(e.clientX-last.clientX)*k;y+=(e.clientY-last.clientY)*k;last=e;draw()};
+    cc.onpointerdown=e=>{if(last)return;last=e;cc.setPointerCapture(e.pointerId)};
+    cc.onpointermove=e=>{if(!last||e.pointerId!==last.pointerId)return;const k=600/cc.clientWidth;x+=(e.clientX-last.clientX)*k;y+=(e.clientY-last.clientY)*k;last=e;draw()};
     cc.onpointerup=cc.onpointercancel=()=>last=null;
     const close=ok=>{$('crop').hidden=true;let out=null;
       if(ok){out=document.createElement('canvas');out.width=600;out.height=900;out.getContext('2d').drawImage(cc,0,0)}
@@ -278,20 +287,53 @@ function pick(input,preview,isFront){
       const out=await crop(img);URL.revokeObjectURL(url);if(!out)return;
       if(isFront)front=out;else back=out;
       $(preview).src=out.toDataURL('image/jpeg',.6);$(preview).hidden=false;
-      if(!front||!back)return info(front?'再選卡片背面':'再選卡片正面');
-      cards.push({front,back});front=back=null;$('pf').hidden=$('pb').hidden=true;
-      refresh(`合成好了，卡池裡有 ${cards.length} 張卡`);
+      $('add').disabled=!front;info(front?'按「新增卡片」加入卡池':'再選卡片正面');
     };
     img.src=url;
   };
 }
 pick('ff','pf',true);pick('fb','pb',false);
+function empty(){front=back=null;$('pf').hidden=$('pb').hidden=true;$('add').disabled=true;$('name').value=''}
+$('add').onclick=()=>{
+  if(busy||!front)return;
+  const name=$('name').value.trim();cards.push({front,back,name});
+  document.fonts.load(`54px "${$('font').value}"`,name||'卡').catch(()=>{});
+  empty();idle();refresh(`新增好了，卡池裡有 ${cards.length} 張卡`);
+};
 let armed=0;
 const disarm=()=>{clearTimeout(armed);armed=0;$('clear').textContent='清空卡池'};
 $('clear').onclick=()=>{
   if(cards.length&&!armed){$('clear').textContent='再按一次清空';armed=setTimeout(disarm,3000);return}
-  disarm();cards=[];front=back=video=null;$('pf').hidden=$('pb').hidden=$('save').hidden=true;$('draw').textContent='抽卡';idle();refresh('卡池已清空')};
-const lock=v=>{busy=v;for(const id of ['ff','fb','draw','clear'])$(id).disabled=v};
+  disarm();cards=[];video=null;empty();$('save').hidden=true;$('draw').textContent='抽卡';idle();refresh('卡池已清空')};
+// 配色、圖案、排版
+function changed(){video=null;$('save').hidden=true;idle()}
+presets.forEach((c,n)=>{
+  const d=document.createElement('button');d.setAttribute('aria-label','配色 '+(n+1));
+  d.style.background=`conic-gradient(${c[0]} 0 33%,${c[1]} 0 66%,${c[2]} 0)`;
+  d.onclick=()=>{if(busy)return;pre=n;derive(c).forEach((v,i)=>$('c'+(i+1)).value=v);changed();paint()};$('themes').append(d);
+});
+arts.forEach(([n],i)=>$('art').add(new Option('圖案：'+n,i)));
+let saved;try{saved=JSON.parse(localStorage.getItem('cherish2'))}catch{}
+pre=saved?saved[5]:0;
+(saved?saved.slice(0,3):derive(presets[0])).forEach((v,i)=>$('c'+(i+1)).value=v);
+art=arts[saved?.[3]]?saved[3]:0;layout=saved?.[4]?1:0;$('art').value=art;$('layout').value=layout;paint(false);
+for(const id of ['c1','c2','c3'])$(id).oninput=()=>{if(!busy){pre=-1;changed();paint()}};
+$('art').onchange=e=>{art=+e.target.value;changed();paint()};
+$('layout').onchange=e=>{layout=+e.target.value;changed();paint()};
+function setFont(v){
+  $('font').value=v;document.documentElement.style.setProperty('--font',`"${v}"`);
+  const text=cards.map(c=>c.name).join('')||'卡';document.fonts.load(`54px "${v}"`,text).catch(()=>{});
+  try{localStorage.setItem('font',v)}catch{}
+}
+$('font').onchange=e=>{video=null;$('save').hidden=true;setFont(e.target.value)};
+let f='Klee One';try{f=localStorage.getItem('font')||f}catch{}
+setFont([...$('font').options].some(o=>o.value===f)?f:'Klee One');
+const panel=open=>{$('panel').hidden=!open;$('deco').setAttribute('aria-expanded',open)};
+$('deco').onclick=()=>panel($('panel').hidden);$('done').onclick=()=>panel(false);
+$('stage').onclick=()=>panel(false);
+$('name').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.target.blur();$('add').click()}};
+$('go').onclick=()=>document.body.classList.remove('intro');
+const lock=v=>{busy=v;for(const id of ['ff','fb','draw','clear','add','name','art','layout','font','deco','c1','c2','c3'])$(id).disabled=v};
 
 function record(){
   if(!window.MediaRecorder||!cv.captureStream)return null;
@@ -304,27 +346,27 @@ function record(){
 }
 $('draw').onclick=()=>{
   if(busy||!cards.length)return;
-  lock(true);video=null;$('save').hidden=true;info('');
+  panel(false);lock(true);video=null;$('save').hidden=true;info('');
   const c=cards[Math.random()*cards.length|0];
   render(0,c);
   let rec=null;try{rec=record()}catch{}
-  const start=performance.now();
+  const start=performance.now();let left=false;
+  const watch=()=>{if(document.hidden)left=true};document.addEventListener('visibilitychange',watch);
   const step=async now=>{
     const t=Math.max(0,(now-start)/1000);render(t,c);
     if(t<10.5)return requestAnimationFrame(step);
     shown=c;
-    if(rec)video=await rec.stop();
-    lock(false);$('draw').textContent='再抽一次';
+    document.removeEventListener('visibilitychange',watch);
+    if(rec)try{video=await Promise.race([rec.stop(),new Promise(r=>setTimeout(r,4000,null))])}catch{video=null}
+    if(left)video=null;
+    lock(false);$('add').disabled=!front;$('draw').textContent='再抽一次';
     $('save').hidden=!(video&&canSave());
-    if(!video)info('這個瀏覽器不支援錄影');
+    if(!video)info(left?'剛剛離開過畫面，影片沒錄完整，再抽一次就可以了':'這個瀏覽器沒有錄到影片');
   };
   requestAnimationFrame(step);
 };
 $('save').onclick=async()=>{
-  try{
-    if(downloads)await downloads.save(video);
-    else{const a=document.createElement('a');a.href=URL.createObjectURL(video.data);a.download=video.filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
-    info('影片已交給瀏覽器儲存')}
+  try{if(downloads)await downloads.save(video);else{const a=document.createElement('a');a.href=URL.createObjectURL(video.data);a.download=video.filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}info('影片已交給瀏覽器儲存')}
   catch{info('影片沒有儲存成功，可以再按一次')}
 };
 </script>
